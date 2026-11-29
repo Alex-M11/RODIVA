@@ -1,0 +1,26 @@
+/* RODIVA у застосунку (Android, iOS): сторінка займає весь екран (viewport-fit=cover), тож вміст
+   відступає від рядка стану, вирізу камери й панелі жестів. Атрибут data-native ставить src/native.ts. */
+html[data-native] {
+  --sa-top: env(safe-area-inset-top, 0px);
+  --sa-bottom: env(safe-area-inset-bottom, 0px);
+  --sa-left: env(safe-area-inset-left, 0px);
+  --sa-right: env(safe-area-inset-right, 0px);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-native] .topbar { height: calc(var(--header-h) + var(--sa-top)); padding-top: var(--sa-top); padding-left: calc(16px + var(--sa-left)); padding-right: calc(16px + var(--sa-right)); }
+html[data-native] .sidenav { top: calc(var(--header-h) + var(--sa-top)); height: calc(100vh - var(--header-h) - var(--sa-top)); padding-left: calc(12px + var(--sa-left)); }
+html[data-native] .bottomnav { height: calc(var(--nav-h) + var(--sa-bottom)); padding-left: var(--sa-left); padding-right: var(--sa-right); }
+html[data-native] main { padding-left: calc(16px + var(--sa-left)); padding-right: calc(16px + var(--sa-right)); padding-bottom: calc(var(--nav-h) + var(--sa-bottom) + 24px); }
+html[data-native] .toasts { bottom: calc(var(--nav-h) + var(--sa-bottom) + 12px); }
+html[data-native] .chat-input { bottom: calc(var(--nav-h) + var(--sa-bottom)); }
+html[data-native] .sheet { padding-bottom: calc(24px + var(--sa-bottom)); }
+html[data-native] .auth-wrap,
+html[data-native] .boot,
+html[data-native] .boot-overlay { padding-top: calc(24px + var(--sa-top)); padding-bottom: calc(24px + var(--sa-bottom)); }
+@media (min-width: 900px) {
+  html[data-native] main { padding: 24px calc(32px + var(--sa-right)) calc(48px + var(--sa-bottom)) 32px; }
+  html[data-native] .toasts { bottom: calc(24px + var(--sa-bottom)); }
+  html[data-native] .chat-input { bottom: var(--sa-bottom); }
+}
+html[data-native] [id] { scroll-margin-top: calc(var(--header-h) + var(--sa-top) + 12px); }

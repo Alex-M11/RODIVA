@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RODIVA — запуск на комп’ютері коледжу</title>
+  <!-- Згенеровано scripts/build.mjs з web/public/index.html — не редагуйте вручну -->
+</head>
+<body>
+  <div id="app"><p style="padding:16px">Запуск RODIVA: двічі клацніть RODIVA-Windows.bat (Windows), RODIVA-macOS.command (macOS) або RODIVA-Linux.sh (Linux); для телефонів у мережі — файли з -LAN. Спробувати без встановлення — index.html.</p></div>
+  <script id="rodiva-start-help" data-icon="web/public/icons/icon.svg">
+(function () {
+  // Підказка запуску: index.html відкрито як файл (file://) або застосунок не стартував.
+  var PORTS = [8080, 8081, 8082, 8083, 8084, 8085];
+  var app = document.getElementById('app');
+  var me = document.currentScript;
+  var icon = (me && me.getAttribute('data-icon')) || 'icons/icon.svg';
+  if (location.protocol === 'file:') {
+    // Збірка серверної версії, відкрита з диска: переходимо до автономної версії (index.html у головній папці),
+    // яка працює без сервера
+    var standalone = me && me.getAttribute('data-standalone');
+    if (standalone) {
+      location.replace(standalone);
+      return;
+    }
+    var css = 'body{margin:0;background:#f6f5f0;color:#1b1f1a;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}' +
+      '.rs{max-width:720px;margin:0 auto;padding:32px 16px 48px}.rs-card{background:#fff;border:1px solid #c9cfc3;border-radius:14px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.06)}' +
+      '.rs-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}.rs-head img{width:44px;height:44px}.rs-head b{font-size:22px;letter-spacing:.06em}' +
+      'h1{font-size:26px;line-height:1.25;margin:0 0 8px}p{margin:0 0 12px}.rs-muted{color:#5d665a}ol{padding-left:22px;margin:16px 0}ol li{margin-bottom:14px}' +
+      'code,kbd{font:600 15px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef0ea;border:1px solid #d8ddd2;border-radius:6px;padding:1px 6px;white-space:nowrap}' +
+      'table{border-collapse:collapse;margin:8px 0}td{padding:4px 12px 4px 0;vertical-align:top}td code{white-space:normal;overflow-wrap:anywhere}a{color:#1d5c36}' +
+      '.rs-status{display:flex;gap:10px;align-items:center;background:#dcebdf;border-radius:10px;padding:12px 14px;margin:18px 0}.rs-dot{width:10px;height:10px;border-radius:50%;background:#c58a17;flex:none}' +
+      '.rs-status.ok .rs-dot{background:#1d5c36}.rs-btn{display:inline-block;background:#1d5c36;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 18px}' +
+      '.rs-btn[hidden]{display:none}.rs-btn:focus-visible{outline:3px solid #c58a17;outline-offset:2px}.rs-demo{margin-top:20px;padding-top:16px;border-top:1px solid #e3e6df;font-size:15px}' +
+      '@media (prefers-color-scheme:dark){body{background:#111511;color:#e8ece6}.rs-card{background:#1a1f1a;border-color:#334033}.rs-muted{color:#a9b3a6}code,kbd{background:#232923;border-color:#334033}a{color:#8fd19e}.rs-status{background:#233a2a}.rs-demo{border-color:#334033}}';
+    var st = document.createElement('style');
+    st.textContent = css;
+    document.head.appendChild(st);
+    document.title = 'RODIVA — запуск на комп’ютері коледжу';
+    app.innerHTML =
+      '<main class="rs"><div class="rs-card">' +
+      '<div class="rs-head"><img src="' + icon + '" alt=""><b>RODIVA</b></div>' +
+      '<h1>Запуск RODIVA на комп’ютері коледжу</h1>' +
+      '<p>Так з RODIVA працюють усі: адміністратор, викладачі, агроном і студенти — з комп’ютерів і телефонів, дані спільні й зберігаються в папці <code>storage</code> на цьому комп’ютері.</p>' +
+      '<ol>' +
+      '<li>У головній папці RODIVA двічі клацніть файл для вашої системи — більше нічого встановлювати не треба:<table>' +
+      '<tr><td></td><td><b>лише цей комп’ютер</b></td><td><b>і телефони в мережі</b></td></tr>' +
+      '<tr><td>Windows</td><td><code>RODIVA-Windows.bat</code></td><td><code>RODIVA-Windows-LAN.bat</code></td></tr>' +
+      '<tr><td>macOS</td><td><code>RODIVA-macOS.command</code></td><td><code>RODIVA-macOS-LAN.command</code></td></tr>' +
+      '<tr><td>Linux</td><td><code>RODIVA-Linux.sh</code></td><td><code>RODIVA-Linux-LAN.sh</code></td></tr></table>' +
+      '<span class="rs-muted">macOS, перший раз: правою кнопкою → «Відкрити». Якщо на комп’ютері немає Node.js, файл сам завантажить його в папку <code>runtime</code> (інтернет потрібен лише вперше).</span></li>' +
+      '<li>Браузер відкриється сам — з <b>першим налаштуванням</b>: назва коледжу, господарство, ваш акаунт адміністратора. Перший запуск триває 1–3 хвилини. Не закривайте чорне вікно, поки працюєте з RODIVA.</li>' +
+      '<li>Для телефонів (файли <code>-LAN</code>): у вікні RODIVA з’являться адреса й QR-код — телефон у тій самій мережі (Wi-Fi коледжу) відкриває її й один раз установлює сертифікат RODIVA. Тоді на телефоні працюють GPS і записи без інтернету.</li>' +
+      '</ol>' +
+      '<div class="rs-status" id="rs-status" role="status" aria-live="polite"><span class="rs-dot"></span><span id="rs-text">Перевіряю, чи RODIVA вже працює на цьому комп’ютері…</span></div>' +
+      '<a class="rs-btn" id="rs-open" href="http://localhost:8080/" hidden>Відкрити RODIVA</a>' +
+      '<div class="rs-demo"><b>Спробувати без встановлення:</b> двічі клацніть <code>index.html</code> у головній папці — RODIVA відкриється в браузері (дані лише в цьому браузері, для однієї людини). Посібник — <code>docs/GUIDE.md</code>.</div>' +
+      '</div></main>';
+    var text = document.getElementById('rs-text');
+    var box = document.getElementById('rs-status');
+    var link = document.getElementById('rs-open');
+    var first = true;
+    var probe = function () {
+      var found = false;
+      var pending = PORTS.length;
+      PORTS.forEach(function (port) {
+        var done = function (ok) {
+          pending--;
+          if (ok && !found) {
+            found = true;
+            var url = 'http://localhost:' + port + '/';
+            box.className = 'rs-status ok';
+            text.textContent = 'RODIVA працює на ' + url + ' — відкриваю…';
+            link.href = url;
+            link.hidden = false;
+            setTimeout(function () { location.href = url; }, 800);
+          }
+          if (pending === 0 && !found) {
+            if (first) text.textContent = 'RODIVA ще не запущено. Щойно ви її запустите, ця сторінка сама перейде до застосунку.';
+            first = false;
+            setTimeout(probe, 3000);
+          }
+        };
+        if (!window.fetch) return done(false);
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 2500);
+        fetch('http://localhost:' + port + '/healthz', { mode: 'no-cors', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+          .then(function () { clearTimeout(t); done(true); }, function () { clearTimeout(t); done(false); });
+      });
+    };
+    probe();
+    return;
+  }
+  // Застосунок відкрито з сервера, але він не стартував (старий браузер, збій мережі під час першого завантаження).
+  // Застосунок мовчить 8 с — зрідка браузер «губить» модуль, який віддає service worker. Одне автоматичне
+  // оновлення (для цієї адреси не частіше ніж раз на 2 хв); з інтернетом — ще й без service worker (він
+  // зареєструється знову після запуску). Лише якщо й це не допомогло — повідомлення нижче.
+  setTimeout(function () {
+    if (document.documentElement.getAttribute('data-app') === 'ready') return;
+    var key = 'rodiva-boot-retry:' + location.pathname;
+    try {
+      if (Date.now() - Number(sessionStorage.getItem(key) || 0) < 120000) return;
+      sessionStorage.setItem(key, String(Date.now()));
+    } catch (e) { return; }
+    var sw = navigator.serviceWorker;
+    if (navigator.onLine && sw && sw.getRegistrations) {
+      sw.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); })
+        .then(function () { location.reload(); }, function () { location.reload(); });
+    } else {
+      location.reload();
+    }
+  }, 8000);
+  setTimeout(function () {
+    if (document.documentElement.getAttribute('data-app') === 'ready') return;
+    app.innerHTML = '<div class="auth-wrap"><div class="card" role="alert"><h1>RODIVA не запустилася</h1>' +
+      '<p>Оновіть сторінку. Якщо не допоможе — відкрийте RODIVA у свіжій версії Chrome, Edge, Firefox або Safari.</p>' +
+      '<p><a class="btn primary" href="/">Оновити сторінку</a></p></div></div>';
+  }, 20000);
+})();
+  </script>
+</body>
+</html>

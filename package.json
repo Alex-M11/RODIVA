@@ -1,0 +1,43 @@
+{
+  "name": "rodiva",
+  "version": "0.5.1",
+  "private": true,
+  "description": "RODIVA — навчальна платформа цифрової агрономії. Етап V2: веб-версія, повне доопрацювання (PWA).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "dev": "node scripts/dev.mjs",
+    "start": "node dist/server/src/main.js",
+    "db:migrate": "node dist/server/src/db/migrate.js",
+    "db:seed": "node dist/server/src/db/seed.js",
+    "db:reset": "node dist/server/src/db/migrate.js --reset && node dist/server/src/db/seed.js",
+    "setup": "npm run build && npm run db:migrate && npm run db:seed",
+    "test": "node scripts/build.mjs && node scripts/test.mjs",
+    "test:unit": "node scripts/build.mjs && node scripts/test.mjs --unit",
+    "e2e": "node scripts/e2e.mjs",
+    "e2e:standalone": "node scripts/e2e-standalone.mjs",
+    "e2e:preview": "node scripts/e2e-preview.mjs",
+    "a11y": "node scripts/a11y-audit.mjs",
+    "vendor": "node tools/vendor-from-source.mjs",
+    "vapid": "node scripts/vapid.mjs",
+    "local": "node scripts/launch.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.20",
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.15.5",
+    "playwright": "^1.56.1",
+    "typescript": "~6.0.2"
+  },
+  "optionalDependencies": {
+    "embedded-postgres": "18.4.0-beta.17"
+  },
+  "license": "MIT"
+}

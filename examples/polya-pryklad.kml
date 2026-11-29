@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>RODIVA — приклад меж полів (умовні)</name>
+  <Placemark>
+    <name>Приклад: Східне</name>
+    <Polygon><outerBoundaryIs><LinearRing><coordinates>30.125,49.795,0 30.1322,49.795,0 30.1328,49.7988,0 30.1256,49.7988,0 30.125,49.795,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark>
+    <name>Приклад: Біля лісосмуги</name>
+    <MultiGeometry>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>30.134,49.795,0 30.138,49.795,0 30.138,49.7975,0 30.134,49.7975,0 30.134,49.795,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>30.134,49.7982,0 30.138,49.7982,0 30.138,49.8002,0 30.134,49.8002,0 30.134,49.7982,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </MultiGeometry>
+  </Placemark>
+</Document>
+</kml>

@@ -1,0 +1,3 @@
+node_modules/
+# згенеровано apps/scripts/prepare-web.mjs з dist/standalone/index.html
+www/

@@ -1,0 +1,20 @@
+# PostgreSQL 16 + PostGIS для локальної розробки. Створює основну й тестову бази.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: rodiva
+      POSTGRES_PASSWORD: rodiva
+      POSTGRES_DB: rodiva
+    # лише з цього комп’ютера: пароль бази для розробки простий, тож у мережу її не відкриваємо
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - rodiva-db:/var/lib/postgresql/data
+      - ./config/init-test-db.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rodiva"]
+      interval: 5s
+      retries: 10
+volumes:
+  rodiva-db:

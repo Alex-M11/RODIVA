@@ -1,0 +1,168 @@
+{
+  "name": "rodiva-desktop",
+  "version": "0.5.1",
+  "private": true,
+  "description": "RODIVA — навчальна платформа цифрової агрономії (застосунок для Windows, macOS і Linux).",
+  "author": {
+    "name": "RODIVA",
+    "email": "rodiva@example.com"
+  },
+  "homepage": "https://example.org/rodiva",
+  "desktopName": "rodiva.desktop",
+  "main": "out/main.js",
+  "scripts": {
+    "web": "node ../scripts/prepare-web.mjs --desktop",
+    "compile": "tsc -p tsconfig.json",
+    "start": "npm run compile && electron .",
+    "dist": "npm run web && npm run compile && electron-builder --publish never",
+    "dist:win": "npm run web && npm run compile && electron-builder --win --publish never",
+    "dist:mac": "npm run web && npm run compile && electron-builder --mac --publish never",
+    "dist:linux": "npm run web && npm run compile && electron-builder --linux --publish never"
+  },
+  "devDependencies": {
+    "electron": "44.10.2",
+    "electron-builder": "^26.17.0",
+    "typescript": "~6.0.2"
+  },
+  "build": {
+    "appId": "ua.rodiva.desktop",
+    "productName": "RODIVA",
+    "executableName": "RODIVA",
+    "copyright": "RODIVA",
+    "artifactName": "RODIVA-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "out/**/*.js",
+      "app/index.html",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "electronLanguages": [
+      "uk",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": true,
+      "signtoolOptions": {
+        "sign": "./build/sign.cjs",
+        "signingHashAlgorithms": [
+          "sha256"
+        ]
+      }
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "RODIVA",
+      "installerLanguages": [
+        "uk_UA"
+      ],
+      "language": "1058",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "RODIVA-${version}-Windows-Setup-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "RODIVA-${version}-Windows-Portable.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "CFBundleDevelopmentRegion": "uk",
+        "NSMicrophoneUsageDescription": "RODIVA записує голосові нотатки до спостережень, коли ви натискаєте «Записати».",
+        "NSLocationUsageDescription": "RODIVA показує, де ви на мапі («Де я»), і додає координати до спостережень.",
+        "NSLocationWhenInUseUsageDescription": "RODIVA показує, де ви на мапі («Де я»), і додає координати до спостережень."
+      },
+      "artifactName": "RODIVA-${version}-macOS.${ext}"
+    },
+    "dmg": {
+      "title": "RODIVA ${version}"
+    },
+    "linux": {
+      "executableName": "rodiva",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "synopsis": "Навчальна платформа цифрової агрономії",
+      "description": "RODIVA — поля на мапі, посів, польові спостереження з фото й фазами BBCH, агрокалендар, навчальні курси. Працює без сервера й без інтернету.",
+      "desktop": {
+        "entry": {
+          "Name": "RODIVA",
+          "Comment": "Навчальна платформа цифрової агрономії",
+          "Keywords": "agronomy;agriculture;education;агрономія;поле;"
+        }
+      },
+      "maintainer": "RODIVA <rodiva@example.com>",
+      "artifactName": "RODIVA-${version}-Linux-${arch}.${ext}",
+      "syncDesktopName": true
+    },
+    "publish": null,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "loadBrowserProcessSpecificV8Snapshot": false,
+      "grantFileProtocolExtraPrivileges": false
+    }
+  },
+  "license": "MIT"
+}

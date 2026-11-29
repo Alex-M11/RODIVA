@@ -1,0 +1,12 @@
+{
+  "name": "rodiva-native",
+  "version": "0.5.1",
+  "private": true,
+  "description": "Нативні можливості для RODIVA у застосунку: друк сторінки, збереження й відкриття файлів, зовнішні посилання, озвучування тексту (Android).",
+  "main": "index.js",
+  "files": ["index.js", "android/src/main/", "android/build.gradle", "ios/Sources", "Package.swift"],
+  "capacitor": {
+    "ios": { "src": "ios" },
+    "android": { "src": "android" }
+  }
+}

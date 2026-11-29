@@ -1,0 +1,22 @@
+{
+  "appId": "ua.rodiva.app",
+  "appName": "RODIVA",
+  "webDir": "www",
+  "backgroundColor": "#f6f5f0",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#f6f5f0",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "style": "DEFAULT"
+    }
+  }
+}

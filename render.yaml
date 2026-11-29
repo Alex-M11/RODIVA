@@ -1,0 +1,48 @@
+# Render Blueprint: RODIVA за посиланням в інтернеті (docs/DEPLOY.md).
+# Render → New → Blueprint → оберіть репозиторій → Apply. Через 5–10 хв з’явиться адреса *.onrender.com.
+# Безкоштовний план: сервіс «засинає» після 15 хв без відвідувачів (перше відкриття ~1 хв);
+# безкоштовна база Render діє 30 днів — для постійної роботи див. docs/DEPLOY.md («Постійна база»).
+services:
+  - type: web
+    name: rodiva
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev --omit=optional --no-audit --no-fund && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: rodiva-db
+          property: connectionString
+      - key: APP_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+      - key: AUTO_MIGRATE
+        value: "true"
+      # Без демо-даних: їхні паролі опубліковані, а сайт відкритий з інтернету. Перше налаштування — з кодом із журналу
+      # (Logs) сервісу. Лише для показу: додайте AUTO_SEED=demo і SHOW_DEMO_HINT=true (docs/DEPLOY.md).
+      - key: SHOW_DEMO_HINT
+        value: "false"
+      - key: PHOTO_STORAGE
+        value: database
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      # проксі Render звертається з приватної мережі; прямий доступ до порту сервісу Render не відкриває
+      - key: TRUSTED_PROXIES
+        value: private
+      - key: AI_PROVIDER
+        value: demo
+      - key: TELEGRAM_MODE
+        value: "off"
+
+databases:
+  - name: rodiva-db
+    plan: free
+    region: frankfurt
+    databaseName: rodiva
+    user: rodiva

@@ -1,0 +1,5 @@
+node_modules/
+out/
+release/
+# згенеровано apps/scripts/prepare-web.mjs з dist/standalone/index.html
+app/

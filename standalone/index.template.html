@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RODIVA — цифрова агрономія для навчання</title>
+  <meta name="description" content="RODIVA — навчальна платформа цифрової агрономії: поля, посів, спостереження, агрокалендар. Автономна версія: працює прямо в браузері.">
+  <meta name="theme-color" content="#1d5c36" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111511" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="rodiva-demo" content="on">
+  <meta name="rodiva-inclusiveweb" content="off">
+  <meta name="rodiva-build" content="{{BUILD}}">
+  <!-- Згенеровано scripts/build-standalone.mjs (npm run build:standalone) — не редагуйте вручну -->
+  <link rel="icon" href="{{ICON}}" type="image/svg+xml">
+  <style>{{CSS}}</style>
+  <style>
+    .boot{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box}
+    .boot-card{max-width:560px;width:100%;background:#fff;color:#1b1f1a;border:1px solid #c9cfc3;border-radius:14px;padding:28px 24px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+    .boot-card h1{font-size:22px;margin:0 0 10px}
+    .boot-title{font-weight:800;letter-spacing:.08em;font-size:22px;margin:10px 0 4px}
+    #boot-text{color:#5d665a;margin:0}
+    .boot-err{white-space:pre-wrap;text-align:left;background:#f3f1ea;border-radius:8px;padding:10px;font-size:13px;max-height:200px;overflow:auto}
+    .boot-actions button{font:inherit;font-weight:700;border-radius:10px;padding:10px 16px;border:1px solid #1d5c36;background:#1d5c36;color:#fff;margin:4px;cursor:pointer}
+    .boot-actions button+button{background:transparent;color:#1d5c36}
+    .boot-actions button:focus-visible{outline:3px solid #c58a17;outline-offset:2px}
+    .boot-overlay{position:fixed;inset:0;z-index:10000;background:rgba(17,21,17,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+    .boot-slow{visibility:hidden;margin:14px 0 0;font-size:14px;color:#5d665a;animation:boot-show 0s linear 12s forwards}
+    @keyframes boot-show{to{visibility:visible}}
+    .boot-dots::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:boot-dots 1.2s steps(4,end) infinite}
+    @keyframes boot-dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+    @media (prefers-reduced-motion:reduce){.boot-dots::after{animation:none;content:"…"}}
+    @media (prefers-color-scheme:dark){.boot-card{background:#1a1f1a;color:#e8ece6;border-color:#334033}#boot-text{color:#a9b3a6}.boot-err{background:#232923}.boot-actions button+button{color:#8fd19e;border-color:#8fd19e}}
+  </style>
+</head>
+<body>
+  <div id="app">
+    <main class="boot">
+      <div class="boot-card" role="status" aria-live="polite">
+        <img src="{{ICON}}" alt="" width="56" height="56">
+        <p class="boot-title">RODIVA</p>
+        <p id="boot-text" class="boot-dots">Завантаження</p>
+        <noscript><p>Для роботи RODIVA увімкніть JavaScript у браузері.</p></noscript>
+        <p class="boot-slow">Якщо сторінка довго не відкривається, програма, у якій ви її переглядаєте, ймовірно, не запускає скрипти. Відкрийте файл <b>index.html</b> з архіву RODIVA у браузері (Chrome, Edge, Firefox).</p>
+      </div>
+    </main>
+  </div>
+  <script>{{SCRIPT}}</script>
+</body>
+</html>

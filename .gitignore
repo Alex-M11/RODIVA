@@ -1,0 +1,34 @@
+node_modules/
+dist/
+.env
+storage/
+*.log
+test-results/
+
+# резервні копії й тимчасові папки відновлення (scripts/backup.mjs)
+storage.*/
+*.rodiva-backup
+*.rodiva-snapshot
+runtime/
+
+# збірки застосунків (відтворюються: node apps/scripts/prepare-web.mjs, npx cap sync, electron-builder)
+apps/*/node_modules/
+apps/desktop/release*/
+apps/desktop/out/
+apps/desktop/app/
+apps/mobile/www/
+apps/mobile/android/app/src/main/assets/public/
+apps/mobile/android/app/src/main/assets/capacitor.config.json
+apps/mobile/android/app/src/main/assets/capacitor.plugins.json
+apps/mobile/ios/App/App/public/
+apps/mobile/ios/App/App/capacitor.config.json
+
+# ключі й сертифікати — ніколи в репозиторій
+*.pfx
+*.p12
+*.pem
+*.key
+*.keystore
+*.jks
+keystore.properties
+apps/mobile/android/local.properties

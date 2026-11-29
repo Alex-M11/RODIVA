@@ -1,0 +1,26 @@
+{
+  "name": "rodiva-mobile",
+  "version": "0.5.1",
+  "private": true,
+  "description": "RODIVA для Android та iOS: автономна версія (index.html) у застосунку Capacitor.",
+  "scripts": {
+    "web": "node ../scripts/prepare-web.mjs --mobile",
+    "sync": "npm run web && cap sync && node scripts/patch-native.mjs",
+    "android": "npm run sync && cap open android",
+    "ios": "npm run sync && cap open ios",
+    "icons": "node ../scripts/make-icons.mjs && npx --yes @capacitor/assets@3.0.5 generate --android --ios --iconBackgroundColor '#1d5c36' --iconBackgroundColorDark '#111511' --splashBackgroundColor '#f6f5f0' --splashBackgroundColorDark '#111511'",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.5.3",
+    "@capacitor/geolocation": "^8.2.4",
+    "@capacitor/ios": "^8.5.3",
+    "rodiva-native": "file:plugins/rodiva-native"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.3"
+  },
+  "license": "MIT"
+}
