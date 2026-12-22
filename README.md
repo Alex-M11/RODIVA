@@ -1,5 +1,10 @@
 # RODIVA — навчальна платформа цифрової агрономії
 
+**[▶ Спробувати онлайн](https://alex-m11.github.io/RODIVA/)** · *Try it online* — демо в браузері, нічого
+встановлювати не треба. Натисніть «Відкрити з демо-даними». Дані зберігаються лише у вашому браузері, тож не
+вносьте туди справжні персональні дані.
+
+
 > **English summary.** RODIVA is an open-source educational platform for digital agronomy in agricultural
 > colleges: fields on a map, crop cycles, field observations with photos and BBCH stages, an agro calendar with
 > reminders, warehouse and machinery, courses and practical assignments, calculators with cited sources and
