@@ -151,6 +151,8 @@ await step('робоча установка: майстер створює го�
     await p.getByRole('button', { name: 'Надіслати запит адміністратору' }).click();
     const err = p.locator('form .alert.danger', { hasText: 'Запит не надіслано' });
     await err.waitFor();
+    // фокус переноситься після перемалювання форми — дочекатися його, а не перевіряти миттєво
+    await p.waitForFunction(() => document.activeElement?.getAttribute('type') === 'password', null, { timeout: 5000 }).catch(() => undefined);
     assert.ok(await p.getByLabel(/^Пароль/).evaluate((el) => el === document.activeElement), 'фокус на полі з помилкою');
     assert.ok(await p.getByLabel(/^Пароль/).evaluate((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), 'поле з помилкою на екрані');
     await p.getByLabel(/^Пароль/).fill('Озима-пшениця-2027');
