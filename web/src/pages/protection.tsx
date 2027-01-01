@@ -180,7 +180,7 @@ function EditionsTab() {
   if (!res.data) return <ErrorBox error={res.error} onRetry={res.reload} />;
   return (
     <div>
-      <Alert tone="info">Редактор (викладач/агроном) імпортує й перевіряє редакцію, адміністратор публікує (ТЗ §27.2). Опублікована редакція незмінна — на неї посилаються записи журналу.</Alert>
+      <Alert tone="info">Редактор (викладач/агроном) імпортує й перевіряє редакцію, адміністратор публікує. Опублікована редакція незмінна — на неї посилаються записи журналу.</Alert>
       <div class="row end"><Button variant="primary" icon="plus" onClick={() => setCreating(true)}>Нова редакція</Button></div>
       <ul class="list">
         {res.data.items.map((e) => (

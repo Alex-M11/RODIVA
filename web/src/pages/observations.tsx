@@ -1,13 +1,13 @@
 // Спостереження (ТЗ §5.6, §8): швидкий запис ≤ 3–5 кроків, фото, фаза BBCH, геоточка за дозволом;
 // «одна ознака ≠ один діагноз» — довідковий список причин після контексту; перевірка агрономом.
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { useApi } from '../lib/api.js';
 import { navigate, setNavigationGuard, useLocation } from '../lib/router.js';
 import { currentProfile, isStaffRole } from '../lib/session.js';
 import { discardItem, enqueue, flush, listOutbox } from '../lib/sync.js';
 import { getPosition } from '../lib/media.js';
 import { fmtDateTime, fromLocalInput, localDateTimeInput } from '../lib/format.js';
-import { Alert, askConfirm, Badge, Button, Card, Checkbox, Empty, ErrorBox, KV, LinkButton, PageHead, Select, Spinner, TextArea, TextInput, toast } from '../components/ui.js';
+import { Alert, askConfirm, Badge, Button, Card, Checkbox, Empty, ErrorBox, KV, LinkButton, PageHead, revealFirstError, Select, Spinner, TextArea, TextInput, toast } from '../components/ui.js';
 import { PhotoInput, ServerPhotos } from '../components/photos.js';
 import { BbchPicker } from '../components/bbch.js';
 import { Icon } from '../components/icons.js';
@@ -103,8 +103,10 @@ export function ObservationNewPage() {
     }
   };
 
+  const formRef = useRef<HTMLFormElement>(null);
   const submit = async (e: Event) => {
     e.preventDefault();
+    const form = formRef.current;
     const local: Record<string, string> = {};
     if (!fieldId) local.field_id = 'Оберіть поле';
     if (!category) local.category = 'Оберіть категорію';
@@ -112,6 +114,7 @@ export function ObservationNewPage() {
     setErrs(local);
     if (Object.keys(local).length) {
       setErr('Перевірте позначені поля');
+      revealFirstError(form);
       return;
     }
     setBusy(true);
@@ -141,6 +144,7 @@ export function ObservationNewPage() {
     if (left && left.status !== 'pending') {
       await discardItem(left.client_event_id);
       setErr(left.error ?? 'Сервер відхилив запис');
+      revealFirstError(form);
       return;
     }
     setNavigationGuard(null);
@@ -155,7 +159,7 @@ export function ObservationNewPage() {
   return (
     <div>
       <PageHead title="Нове спостереження" back={field ? { href: `/fields/${field.id}?tab=observations`, label: field.name } : { href: '/fields', label: 'Поля' }} />
-      <form onSubmit={submit} noValidate>
+      <form ref={formRef} onSubmit={submit} noValidate>
         {err && <Alert tone="danger">{err}</Alert>}
         {blocked && <Alert tone="danger" title="Поле в архіві">Нові записи на архівному полі не приймаються — оберіть інше поле.</Alert>}
         <Card title="1. Що і де" id="what">
@@ -296,7 +300,7 @@ export function ReviewQueuePage() {
   return (
     <div>
       <PageHead title="Перевірка записів" />
-      <p class="muted">Записи стають підтвердженим фактом лише після дії фахівця (ТЗ §27.3). Власні записи підтверджує інший фахівець.</p>
+      <p class="muted">Записи стають підтвердженим фактом лише після дії фахівця. Власні записи підтверджує інший фахівець.</p>
       <ErrorBox error={error} onRetry={reload} />
       {loading ? <Spinner /> : !data?.items.length ? <Empty icon="check">Черга порожня.</Empty> : (
         <Card title={`На перевірці: ${data.items.length}`} id="queue">

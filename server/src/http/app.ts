@@ -283,7 +283,8 @@ export function createHandler(router: Router) {
       if (token && !ctx.user) setCookies.push(serializeCookie(SESSION_COOKIE, '', { maxAgeSec: 0, secure: secureCookies }));
 
       const limiterKey = ctx.user ? `u:${ctx.user.id}` : `ip:${ctx.ip}`;
-      if (!limiters.api.hit(limiterKey)) throw tooMany('Забагато запитів. Зачекайте хвилину.', limiters.api.retryAfterSec(limiterKey));
+      const apiLimiter = ctx.user ? limiters.api : limiters.apiAnonymous;
+      if (!apiLimiter.hit(limiterKey)) throw tooMany('Забагато запитів. Зачекайте хвилину.', apiLimiter.retryAfterSec(limiterKey));
 
       const { opts } = m.route;
       if (opts.auth) {

@@ -457,8 +457,10 @@ function ObservationsTab({ field }: { field: any }) {
                 <span class="grow">
                   <span class="title">{OBS_CATEGORIES.find((c) => c.id === o.category)?.title ?? o.category}</span> — {o.description.slice(0, 90)}{o.description.length > 90 ? '…' : ''}
                   <br /><span class="small muted">{fmtDateTime(o.observed_at)} · {o.author_name}{o.bbch !== null ? ` · ${bbchTitle(o.bbch)}` : ''}</span>
+                  <span class="badges">
+                    <Badge tone={o.status === 'confirmed' ? 'ok' : o.status === 'rejected' ? 'danger' : o.status === 'needs_review' ? 'warn' : 'default'}>{VERIFICATION_STATUS_TEXT[o.status]}</Badge>
+                  </span>
                 </span>
-                <Badge tone={o.status === 'confirmed' ? 'ok' : o.status === 'rejected' ? 'danger' : o.status === 'needs_review' ? 'warn' : 'default'}>{VERIFICATION_STATUS_TEXT[o.status]}</Badge>
               </a>
             </li>
           ))}
@@ -551,7 +553,7 @@ function ProtectionTab({ field, current }: { field: any; current: any | null }) 
   const treatments = (cyc.data?.facts ?? []).filter((f) => f.type === 'protection');
   return (
     <div>
-      <Alert tone="warn" title="Програмна заборона (ТЗ §9.1)"><p>{PESTICIDE_PROHIBITION}</p></Alert>
+      <Alert tone="warn" title="Програмна заборона"><p>{PESTICIDE_PROHIBITION}</p></Alert>
       <div class="grid-2">
         <Card title="IPM: інтегрований захист" id="ipm">
           <ol class="steps">{IPM_PRINCIPLES.map((p) => <li><strong>{p.title}.</strong> {p.text}</li>)}</ol>

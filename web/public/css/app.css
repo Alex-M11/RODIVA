@@ -260,6 +260,11 @@ main { flex: 1; min-width: 0; padding: 16px 16px calc(var(--nav-h) + 24px); }
   color: var(--muted); text-decoration: none; font-size: 0.72em; font-weight: 600; min-height: var(--touch);
 }
 .bottomnav a svg { width: 24px; height: 24px; }
+.bottomnav a { position: relative; }
+.bottomnav .nav-count {
+  position: absolute; top: 4px; left: calc(50% + 4px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center; background: var(--primary); color: var(--bg); font-size: 0.9em;
+}
 .bottomnav a[aria-current="page"] { color: var(--primary); }
 .bottomnav a[aria-current="page"] svg { stroke-width: 2.4; }
 @media (min-width: 900px) {

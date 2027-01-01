@@ -1,11 +1,11 @@
 // Культура на сезон, план посіву і перевірка готовності (ТЗ §5.4, §7.1–7.5, Додаток А).
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState, useRef } from 'preact/hooks';
 import { errorMessage, fieldErrors, patch, post, useApi } from '../lib/api.js';
 import { navigate } from '../lib/router.js';
 import { currentProfile } from '../lib/session.js';
 import { enqueue } from '../lib/sync.js';
 import { fmtDate, fmtQty } from '../lib/format.js';
-import { Alert, askConfirm, Badge, Button, Card, Checkbox, Empty, ErrorBox, KV, LinkButton, PageHead, qtyOrNull, QuantityInput, Select, Sheet, SourceButton, Spinner, TextArea, TextInput, toast, type QtyValue } from '../components/ui.js';
+import { Alert, askConfirm, Badge, Button, Card, Checkbox, Empty, ErrorBox, KV, LinkButton, PageHead, qtyOrNull, QuantityInput, revealFirstError, Select, Sheet, SourceButton, Spinner, TextArea, TextInput, toast, type QtyValue } from '../components/ui.js';
 import { Icon } from '../components/icons.js';
 import { CYCLE_STATUS_TEXT, PLAN_STATUS_TEXT } from '../../../shared/src/domain.js';
 import { STATUS_TEXT, type ReadinessReport } from '../../../shared/src/readiness.js';
@@ -237,11 +237,13 @@ function PlanForm({ cycle, field, plan }: { cycle: any; field: any; plan: any | 
     return { planned_date: date, operator_name: operator || null, machinery_id: machine || null, seed_lot_id: lot || null, notes: notes || null, params };
   };
 
+  const formRef = useRef<HTMLFormElement>(null);
   const submit = async (e: Event) => {
     e.preventDefault();
     if (!date) {
       setErrs({ planned_date: 'Вкажіть планову дату' });
       setErr('Перевірте позначені поля');
+      revealFirstError(formRef.current);
       return;
     }
     setBusy(true);
@@ -301,7 +303,7 @@ function PlanForm({ cycle, field, plan }: { cycle: any; field: any; plan: any | 
       <PageHead title={plan ? 'Редагування плану посіву' : 'План посіву'} back={{ href: `/fields/${field.id}?tab=cycle`, label: field.name }}>
         <p class="muted">{cycle.crop_name}{cycle.variety_name ? ` «${cycle.variety_name}»` : ''} · сезон {cycle.season_year}. План — це припущення й цільові параметри, а не факт.</p>
       </PageHead>
-      <form onSubmit={submit} noValidate>
+      <form ref={formRef} onSubmit={submit} noValidate>
         {err && <Alert tone="danger">{err}</Alert>}
         {conflict && (
           <Card title="Конфлікт версій" id="conflict">

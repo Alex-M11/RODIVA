@@ -248,7 +248,7 @@ function FactForm({ cycle, field, plans, facts, type }: { cycle: any; field: any
         {type === 'protection' && (
           <Card title="Документ" id="doc">
             <TextInput label="Посилання на офіційний документ (етикетка / регламент)" value={docRef} onInput={setDocRef} required={!ext.registry_product_id} error={errors.official_doc_ref}
-              hint="URL або реквізити документа. Без документа обробка не записується (ТЗ §9.1)." />
+              hint="URL або реквізити документа. Без документа обробка не записується." />
           </Card>
         )}
         <WeatherCard field={field} value={w} onChange={setW} error={errors.weather} at={from} required={type === 'sowing' || type === 'protection'} />
@@ -345,7 +345,7 @@ function SowingSection({ params, setParams, errors }: FactSectionProps) {
       </div>
       <fieldset>
         <legend>Фактична глибина на контрольних точках *</legend>
-        <p class="hint muted small">Виміряйте лінійкою після першого проходу — не переписуйте число з меню сівалки (ТЗ §7.5).</p>
+        <p class="hint muted small">Виміряйте лінійкою після першого проходу — не переписуйте число з меню сівалки.</p>
         {errors['params.depth_points'] && <p class="error-text" role="alert">{errors['params.depth_points']}</p>}
         {(params.depth_points ?? []).map((d: any, i: number) => (
           <div class="inline-fields">
@@ -374,7 +374,7 @@ function EmergenceSection({ params, setParams, errors }: FactSectionProps) {
     <Card title="Контроль сходів" id="emergence">
       <Select label="Метод підрахунку" value={params.method} onChange={(v) => set('method', v)} options={[{ value: 'frame', label: 'Облікова рамка' }, { value: 'row_meter', label: 'Відрізок рядка' }]} />
       <TextArea label="Методика (як і де рахували)" value={params.methodology} onInput={(v) => set('methodology', v)} required error={errors['params.methodology']}
-        hint="Напр.: рамка 0,25 м², 5 точок по діагоналі поля. «Польова схожість» без методики не має сенсу (ТЗ §7.8)." />
+        hint="Напр.: рамка 0,25 м², 5 точок по діагоналі поля. «Польова схожість» без методики не має сенсу." />
       <fieldset>
         <legend>Облікові точки</legend>
         {errors['params.points'] && <p class="error-text" role="alert">{errors['params.points']}</p>}
@@ -464,7 +464,7 @@ export function WeatherCard({ field, value, onChange, error, at, required }: { f
   const set = (k: keyof WeatherState, v: string) => onChange({ ...value, [k]: v });
   return (
     <Card title={`Погодні умови${required ? ' *' : ''}`} id="weather">
-      <p class="hint muted small">Погода зберігається разом із подією: вона впливає і на культуру, і на придатність операції (ТЗ §9.3).</p>
+      <p class="hint muted small">Погода зберігається разом із подією: вона впливає і на культуру, і на придатність операції.</p>
       {error && <p class="error-text" role="alert">{error}</p>}
       <Select<WeatherState['source']> label="Джерело" value={value.source} onChange={(v) => onChange({ ...value, source: v })}
         options={[{ value: 'manual', label: 'Спостереження в полі' }, { value: 'provider', label: 'Дані метеосервісу' }, ...(required ? [] : [{ value: 'none' as const, label: 'Не фіксувати' }])]} />

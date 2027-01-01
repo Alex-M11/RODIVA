@@ -48,7 +48,7 @@ async function fieldWeather(ctx: Ctx) {
         hours: sprayHours(next48),
         limits: SPRAY_LIMITS,
         source: SPRAY_SOURCE,
-        disclaimer: 'Інформаційна підказка за загальними принципами зменшення дрейфу. Умови застосування визначає етикетка препарату та локальний регламент (ТЗ §9.3).'
+        disclaimer: 'Інформаційна підказка за загальними принципами зменшення дрейфу. Умови застосування визначає етикетка препарату та локальний регламент.'
       },
       gdd: cycle && cycle.gdd_required ? {
         crop_name: cycle.crop_name, crop_name_genitive: cycle.crop_name_genitive, base_temp_c: cycle.base_temp_c, required: cycle.gdd_required, accumulated: cycle.gdd_accumulated,

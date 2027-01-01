@@ -77,18 +77,19 @@ function SideNav({ path, role }: { path: string; role: Profile['user']['role'] }
 }
 
 function BottomNav({ path, unread }: { path: string; unread: number }) {
-  const items: Array<{ href: string; label: string; icon: IconName; active: boolean }> = [
+  const items: Array<{ href: string; label: string; icon: IconName; active: boolean; count?: number }> = [
     { href: '/', label: 'Головна', icon: 'home', active: path === '/' },
     { href: '/fields', label: 'Поля', icon: 'map', active: ['/fields', '/cycles', '/plans'].some((p) => path.startsWith(p)) },
     { href: '/observations/new', label: 'Записати', icon: 'plus', active: path === '/observations/new' },
-    { href: '/notifications', label: unread ? `Сповіщення (${unread})` : 'Сповіщення', icon: 'bell', active: path.startsWith('/notifications') },
+    { href: '/notifications', label: 'Сповіщення', count: unread, icon: 'bell', active: path.startsWith('/notifications') },
     { href: '/more', label: 'Ще', icon: 'menu', active: !['/', '/fields', '/observations/new', '/notifications'].some((p) => (p === '/' ? path === '/' : path.startsWith(p))) && !path.startsWith('/cycles') && !path.startsWith('/plans') }
   ];
   return (
     <nav class="bottomnav" aria-label="Швидка навігація">
       {items.map((i) => (
-        <a href={i.href} aria-current={i.active ? 'page' : undefined}>
+        <a href={i.href} aria-current={i.active ? 'page' : undefined} aria-label={i.count ? `${i.label} (${i.count})` : undefined}>
           <Icon name={i.icon} />
+          {i.count ? <span class="nav-count" aria-hidden="true">{i.count > 99 ? '99+' : i.count}</span> : null}
           <span>{i.label}</span>
         </a>
       ))}

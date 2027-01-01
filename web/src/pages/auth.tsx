@@ -5,7 +5,7 @@ import { setProfile, type Profile } from '../lib/session.js';
 import { navigate, useLocation } from '../lib/router.js';
 import { Logo } from '../components/icons.js';
 import { Alert, Button, Checkbox, revealFirstError, Select, TextInput, toast } from '../components/ui.js';
-import { passwordProblem, symbolsWord } from '../../../shared/src/validation.js';
+import { passwordProblem, symbolsFrom } from '../../../shared/src/validation.js';
 import { DEFAULT_ADMIN_EMAIL, DEFAULT_ADMIN_PASSWORD } from '../../../shared/src/domain.js';
 import { STANDALONE } from '../lib/standalone.js';
 import { LocalLoginNote, ServerChoiceNote } from './local-data.js';
@@ -164,7 +164,7 @@ export function RegisterPage() {
         <TextInput label="Ім’я та прізвище" autocomplete="name" value={name} onInput={setName} required error={errs.display_name} hint="Так вас бачитимуть викладач і адміністратор. Публічно не показується." />
         <TextInput label="Email" type="email" autocomplete="email" inputMode="email" value={email} onInput={setEmail} required error={errs.email} hint="Цей email ви повідомляєте адміністратору — з ним і входитимете." />
         <TextInput label="Пароль" type="password" autocomplete="new-password" value={password} onInput={setPassword} required error={errs.password}
-          hint={`Будь-який, від ${pwMin} ${symbolsWord(pwMin)}.`} />
+          hint={`Будь-який, від ${pwMin} ${symbolsFrom(pwMin)}.`} />
         <TextInput label="Хто ви (для адміністратора)" value={note} onInput={setNote} maxLength={500} error={errs.note}
           hint="Наприклад: «студентка групи АГ-31» або «викладач агрохімії». Необов’язково." />
         <Select label="Рік навчання (для студентів)" value={year} onChange={setYear} placeholder="Не вказувати"
@@ -214,7 +214,7 @@ export function ResetPage() {
       <AuthLayout title="Новий пароль">
         <form onSubmit={submit} noValidate>
           {error && <Alert tone="danger">{error}</Alert>}
-          <TextInput label="Новий пароль" type="password" autocomplete="new-password" value={password} onInput={setPassword} required hint={`Будь-який, від ${pwMin} ${symbolsWord(pwMin)}`} />
+          <TextInput label="Новий пароль" type="password" autocomplete="new-password" value={password} onInput={setPassword} required hint={`Будь-який, від ${pwMin} ${symbolsFrom(pwMin)}`} />
           <Button type="submit" variant="primary" block busy={busy}>Зберегти пароль</Button>
         </form>
         <p class="small muted" style="margin-top:12px">Після зміни пароля всі інші сесії буде завершено.</p>

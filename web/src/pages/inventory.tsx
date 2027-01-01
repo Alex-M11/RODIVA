@@ -698,7 +698,7 @@ export function ReceiptPage() {
         </Card>
         {cat === 'seed' && (
           <Card title="Посівні якості й сертифікат" id="cert">
-            <Select label="Джерело сертифіката" value={certSource} onChange={(v) => setCertSource(v as 'none' | 'paper' | 'registry')} options={[{ value: 'none', label: 'Немає документа' }, { value: 'paper', label: 'Паперовий документ / протокол лабораторії' }, { value: 'registry', label: 'Запис у державному реєстрі' }]} hint="Номер як звичайний текст недостатній — фіксується джерело й дата перевірки (ТЗ §7.2)" />
+            <Select label="Джерело сертифіката" value={certSource} onChange={(v) => setCertSource(v as 'none' | 'paper' | 'registry')} options={[{ value: 'none', label: 'Немає документа' }, { value: 'paper', label: 'Паперовий документ / протокол лабораторії' }, { value: 'registry', label: 'Запис у державному реєстрі' }]} hint="Номер як звичайний текст недостатній — фіксується джерело й дата перевірки" />
             {certSource !== 'none' && (
               <div class="inline-fields">
                 <TextInput label="Номер сертифіката" value={certNumber} onInput={setCertNumber} />

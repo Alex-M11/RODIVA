@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { promises as fs } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { ADMIN_PASSWORD, Client, PASSWORD, login, query, setup, type TestEnv } from './helpers.js';
 import { resetAllLimiters } from '../src/http/rate-limit.js';
@@ -113,7 +114,7 @@ test('№8 синхронізація: велика видача — сторі�
 });
 
 test('№4 копія поза комп’ютером: без пароля (≥ 12 символів) не створюється', async () => {
-  const { offsiteCopy } = await import(path.join(process.cwd(), 'scripts/backup-lib.mjs'));
+  const { offsiteCopy } = await import(pathToFileURL(path.join(process.cwd(), 'scripts/backup-lib.mjs')).href);
   const dir = await fs.mkdtemp(path.join(tmpdir(), 'rodiva-offsite-'));
   try {
     await assert.rejects(offsiteCopy({ snapshotFile: path.join(dir, 'x.rodiva-snapshot'), dir, password: null, entries: [], meta: {} }), /лише зашифрована/);

@@ -24,6 +24,12 @@ export class RateLimiter {
     return true;
   }
 
+  /** true — ліміт уже вичерпано (сама перевірка спробу не рахує). */
+  full(key: string, now = Date.now()): boolean {
+    const b = this.buckets.get(key);
+    return Boolean(b) && b!.hits.filter((t) => now - t < this.windowMs).length >= this.limit;
+  }
+
   retryAfterSec(key: string, now = Date.now()): number {
     const b = this.buckets.get(key);
     if (!b || !b.hits.length) return 0;
@@ -50,9 +56,16 @@ export class RateLimiter {
 
 export const limiters = {
   loginAccount: new RateLimiter(5, 60_000),
-  loginIp: new RateLimiter(30, 60_000),
-  register: new RateLimiter(10, 3_600_000),
-  api: new RateLimiter(600, 60_000),
+  // За однією IP-адресою може бути весь коледж (хостинг, спільний Wi-Fi з NAT), тому ліміти за адресою
+  // розраховані на потік студентів, а підбір стримують ліміти на акаунт і на невдалі входи.
+  loginIp: new RateLimiter(300, 60_000), // усі входи з адреси (захист процесора: scrypt навмисно повільний)
+  loginFailIp: new RateLimiter(30, 60_000), // лише невдалі входи з адреси (перебір паролів по різних акаунтах)
+  register: new RateLimiter(150, 3_600_000), // запити на доступ з адреси
+  registerEmail: new RateLimiter(5, 3_600_000), // запити на доступ з одним email
+  sensitiveIp: new RateLimiter(30, 60_000), // код першого налаштування й одноразові посилання
+  resetIp: new RateLimiter(100, 3_600_000), // прохання відновити пароль з адреси
+  api: new RateLimiter(600, 60_000), // на користувача, який увійшов
+  apiAnonymous: new RateLimiter(1500, 60_000), // без входу — на адресу
   upload: new RateLimiter(60, 60_000),
   ai: new RateLimiter(20, 60_000),
   mfa: new RateLimiter(6, 60_000),

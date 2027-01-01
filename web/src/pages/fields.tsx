@@ -1,11 +1,11 @@
 // Поля: карта і список (ТЗ §4 «Поля»), створення й редагування меж з площею наживо.
-import { useMemo, useState } from 'preact/hooks';
+import { useMemo, useState, useRef } from 'preact/hooks';
 import { errorMessage, fieldErrors, patch, post, useApi } from '../lib/api.js';
 import { navigate, setQuery, useLocation } from '../lib/router.js';
 import { currentProfile, isStaffRole } from '../lib/session.js';
 import { fmtDate, fmtHa, fmtRange } from '../lib/format.js';
 import { FieldsMap, DrawMap, MAP_COLORS, type DrawResult, type MapFeature } from '../components/map.js';
-import { Alert, Badge, Button, Card, Checkbox, Empty, ErrorBox, LinkButton, PageHead, Select, Spinner, StaleNote, Tabs, TextInput, toast } from '../components/ui.js';
+import { Alert, Badge, Button, Card, Checkbox, Empty, ErrorBox, LinkButton, PageHead, revealFirstError, Select, Spinner, StaleNote, Tabs, TextInput, toast } from '../components/ui.js';
 import { Icon } from '../components/icons.js';
 import { CADASTRAL_RE, normalizeCadastral, PRIVACY_TEXT, type PrivacyLevel } from '../../../shared/src/domain.js';
 import { BoundaryExportLinks } from './boundaries.js';
@@ -112,6 +112,7 @@ function FieldForm({ field, context, farms }: { field: any | null; context: MapF
   const [conflict, setConflict] = useState<any>(null);
   const boundaryChanged = !field || JSON.stringify(draw.polygon) !== JSON.stringify(field.boundary);
 
+  const formRef = useRef<HTMLFormElement>(null);
   const submit = async (e: Event) => {
     e.preventDefault();
     const local: Record<string, string> = {};
@@ -127,6 +128,7 @@ function FieldForm({ field, context, farms }: { field: any | null; context: MapF
     setErrs(local);
     if (Object.keys(local).length) {
       setError('Перевірте позначені поля');
+      revealFirstError(formRef.current);
       return;
     }
     setBusy(true);
@@ -161,6 +163,7 @@ function FieldForm({ field, context, farms }: { field: any | null; context: MapF
         setError('Поле вже змінив інший користувач. Перевірте актуальні дані нижче й збережіть ще раз, якщо ваші зміни правильні.');
       } else setError(errorMessage(err));
       setErrs(fieldErrors(err));
+      revealFirstError(formRef.current);
     } finally {
       setBusy(false);
     }
@@ -169,7 +172,7 @@ function FieldForm({ field, context, farms }: { field: any | null; context: MapF
   return (
     <div>
       <PageHead title={field ? `Межі й паспорт: ${field.name}` : 'Нове поле'} back={field ? { href: `/fields/${field.id}`, label: field.name } : { href: '/fields', label: 'Поля' }} />
-      <form onSubmit={submit} noValidate>
+      <form ref={formRef} onSubmit={submit} noValidate>
         {error && <Alert tone="danger">{error}</Alert>}
         {conflict && (
           <Alert tone="warn" title="Актуальна версія на сервері">
@@ -189,7 +192,7 @@ function FieldForm({ field, context, farms }: { field: any | null; context: MapF
             )}
             <Select<PrivacyLevel> label="Приватність геоданих" value={privacy} onChange={setPrivacy}
               options={(Object.keys(PRIVACY_TEXT) as PrivacyLevel[]).map((k) => ({ value: k, label: PRIVACY_TEXT[k] }))}
-              hint="Точні координати ніколи не публікуються відкрито (ТЗ §3.2)." />
+              hint="Точні координати ніколи не публікуються відкрито." />
           </div>
           <div>
             <Card title="Площа" id="area" headingLevel={3}>

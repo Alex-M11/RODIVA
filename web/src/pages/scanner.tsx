@@ -311,7 +311,7 @@ function Quality() {
   const show = (v: number | null) => (v === null ? '—' : `${String(v).replace('.', ',')} %`);
   return (
     <div>
-      <p class="muted">Метрики рахуються лише з записів, які перевірив агроном (ТЗ §24, §30.5). Поріг упевненості: {Math.round(q.data.threshold * 100)} %.</p>
+      <p class="muted">Метрики рахуються лише з записів, які перевірив агроном. Поріг упевненості: {Math.round(q.data.threshold * 100)} %.</p>
       <div class="grid-3">
         <Card title="Підтверджено агрономом" id="kpi-confirmed"><p class="stat"><span class="value">{show(o.confirmed_share)}</span><span class="label">вибір користувача збігся · перевірено {o.verified}</span></p></Card>
         <Card title="Top-1 точність" id="kpi-top1"><p class="stat"><span class="value">{show(o.top1)}</span><span class="label">перша гіпотеза = висновок агронома</span></p></Card>

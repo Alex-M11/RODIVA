@@ -1,0 +1,68 @@
+# Автотести на кожен push і pull request: збірка, модульні й інтеграційні тести на PostgreSQL
+# і на вбудованій MiniSQL, актуальність переліку маршрутів у docs/API.md, сценарії автономної версії в браузері.
+name: Тести
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '22'
+
+jobs:
+  server:
+    name: Сервер — ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: PostgreSQL
+            database: postgres://rodiva:rodiva@localhost:5432/rodiva_test
+          - name: MiniSQL
+            database: 'minisql:memory'
+    services:
+      db:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: rodiva
+          POSTGRES_PASSWORD: rodiva
+          POSTGRES_DB: rodiva_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rodiva -d rodiva_test"
+          --health-interval 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund --omit=optional
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - run: npm test
+        env:
+          TEST_DATABASE_URL: ${{ matrix.database }}
+      - name: Перелік маршрутів у docs/API.md відповідає коду
+        run: node scripts/api-index.mjs --check
+
+  standalone:
+    name: Автономна версія в браузері
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund --omit=optional
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:standalone
+      - run: npm run e2e:standalone

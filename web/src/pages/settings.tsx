@@ -8,7 +8,7 @@ import { prefsStore, setPrefs } from '../lib/prefs.js';
 import { useStore } from '../lib/store.js';
 import { fmtDateTime, fmtRelative } from '../lib/format.js';
 import { Alert, Badge, Button, Card, Checkbox, PageHead, Select, Spinner, TextArea, TextInput, toast } from '../components/ui.js';
-import { passwordProblem, symbolsWord } from '../../../shared/src/validation.js';
+import { passwordProblem, symbolsFrom } from '../../../shared/src/validation.js';
 import { usePasswordMin } from './setup.js';
 import { DEFAULT_ADMIN_EMAIL } from '../../../shared/src/domain.js';
 import { ServerCard } from './local-data.js';
@@ -70,7 +70,7 @@ function ProfileCard({ profile }: { profile: Profile }) {
         <Select label="Рік навчання" value={year} onChange={setYear} placeholder="Не вказано" options={[1, 2, 3, 4, 5, 6].map((y) => ({ value: String(y), label: `${y}-й курс` }))} />
       )}
       <Checkbox checked={consent} onChange={setConsent} label="Дозволяю використовувати мої фото для дотренування ШІ-моделі коледжу"
-        hint="Окрема необов’язкова згода, за замовчуванням вимкнена (ТЗ §30.6). Можна відкликати будь-коли." />
+        hint="Окрема необов’язкова згода, за замовчуванням вимкнена. Можна відкликати будь-коли." />
       <Button variant="primary" busy={busy} onClick={save}>Зберегти</Button>
     </Card>
   );
@@ -124,10 +124,10 @@ export function ChangeDefaultPasswordPage() {
       <Alert tone="warn" title="Це обов’язково">
         {p.user.password_default ? (
           <p>Пароль <code>Pole-2026-ADMIN</code> опубліковано в інструкції RODIVA — з ним будь-хто міг би ввійти як адміністратор.
-            Придумайте власний пароль (від {pwMin} {symbolsWord(pwMin)}). За бажанням змініть і email для входу ({p.user.email}) — у «Налаштуваннях» після цього кроку.</p>
+            Придумайте власний пароль (від {pwMin} {symbolsFrom(pwMin)}). За бажанням змініть і email для входу ({p.user.email}) — у «Налаштуваннях» після цього кроку.</p>
         ) : (
           <p>Для цієї установки створено тимчасовий пароль адміністратора{temp ? <> — <code>{temp}</code> (уже підставлено як поточний)</> : ' (його показано у вікні, де запущено RODIVA)'}.
-            Придумайте власний пароль (від {pwMin} {symbolsWord(pwMin)}).</p>
+            Придумайте власний пароль (від {pwMin} {symbolsFrom(pwMin)}).</p>
         )}
       </Alert>
       <PasswordCard initialCurrent={temp ?? ''} onChanged={() => { tempPassword = null; void loadSession(); }} />
@@ -183,7 +183,7 @@ function PasswordCard({ onChanged, initialCurrent = '' }: { onChanged?: () => vo
         {err && <Alert tone="danger">{err}</Alert>}
         <TextInput label="Поточний пароль" type={type} autocomplete="current-password" value={cur} onInput={setCur} error={errs.current_password} />
         <TextInput label="Новий пароль" type={type} autocomplete="new-password" value={next} onInput={setNext} error={errs.new_password}
-          hint={`Будь-який, від ${pwMin} ${symbolsWord(pwMin)}.`} />
+          hint={`Будь-який, від ${pwMin} ${symbolsFrom(pwMin)}.`} />
         <TextInput label="Повторіть новий пароль" type={type} autocomplete="new-password" value={again} onInput={setAgain} error={errs.again} />
         <Checkbox checked={show} onChange={setShow} label="Показати паролі" />
         <Button type="submit" variant="primary" busy={busy} disabled={!cur || !next || !again}>Змінити пароль</Button>

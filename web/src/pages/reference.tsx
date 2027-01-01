@@ -113,7 +113,7 @@ function ProposeSheet({ entity, item, onClose, onDone }: { entity: Entity; item:
             )
           )}
         </div>
-        <TextArea label="Обґрунтування зміни (джерело, сторінка, чому)" value={note} onInput={setNote} required maxLength={1000} hint="Без обґрунтування зміну не приймуть: кожне правило має джерело й версію (ТЗ §27)." />
+        <TextArea label="Обґрунтування зміни (джерело, сторінка, чому)" value={note} onInput={setNote} required maxLength={1000} hint="Без обґрунтування зміну не приймуть: кожне правило має джерело й версію." />
         <Button type="submit" variant="primary" busy={busy}>Запропонувати</Button>
       </form>
     </Sheet>

@@ -649,7 +649,7 @@ export function StudentWorkPage({ id, userId }: { id: string; userId: string }) 
       <PageHead title={`${data.student.display_name}: ${a.title}`} back={{ href: `/learning/assignments/${a.id}`, label: a.title }}>
         {s ? <p><Badge tone={STATUS_TONE[s.status as SubmissionStatus]}>{SUBMISSION_STATUS_TEXT[s.status as SubmissionStatus]}</Badge>{s.submitted_at ? ` · здано ${fmtDateTime(s.submitted_at)}` : ''}{s.status === 'graded' ? ` · ${fmtNum(s.score)} з ${a.max_score}` : ''}</p> : <p class="muted">Ще не здано</p>}
       </PageHead>
-      <div class="grid-2">
+      <div class={data.evidence?.kind === 'sowing_campaign' ? '' : 'grid-2'}>
         <Card title={s?.status === 'submitted' || s?.status === 'graded' ? 'Виконання на момент здачі' : 'Виконання зараз'} id="ev"><EvidenceView e={data.evidence} /></Card>
         <Card title="Відповідь студента" id="answer">{s?.answer ? <Prose text={s.answer} /> : <p class="muted">Без текстової відповіді.</p>}</Card>
       </div>
@@ -880,7 +880,7 @@ export function GroupLearningPanel({ groupId }: { groupId: string; group: any; m
   return (
     <div>
       <div class="grid-3">
-        <Card title="Практичні виконано" id="kpi-done"><p class="stat"><span class="value">{k.assignments_completion_pct ?? '—'}{k.assignments_completion_pct !== null ? ' %' : ''}</span><span class="label">KPI «Освіта» (ТЗ §24)</span></p></Card>
+        <Card title="Практичні виконано" id="kpi-done"><p class="stat"><span class="value">{k.assignments_completion_pct ?? '—'}{k.assignments_completion_pct !== null ? ' %' : ''}</span><span class="label">KPI «Освіта»</span></p></Card>
         <Card title="Чекають перевірки" id="kpi-review"><p class="stat"><span class="value">{k.to_review}</span><span class="label">робіт · спостережень: {k.observations_pending}</span></p></Card>
         <Card title="Прострочено" id="kpi-overdue"><p class="stat"><span class="value">{k.overdue}</span><span class="label">незданих робіт після строку</span></p></Card>
       </div>

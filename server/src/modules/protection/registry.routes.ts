@@ -197,7 +197,7 @@ async function review(ctx: Ctx) {
 
 async function publish(ctx: Ctx) {
   const u = me(ctx);
-  if (u.role !== 'admin') throw forbidden('Публікує адміністратор після перевірки редактором (ТЗ §27.2)');
+  if (u.role !== 'admin') throw forbidden('Публікує адміністратор після перевірки редактором');
   const id = idParam(ctx);
   const b = await ctx.body(v.object({ checked_at: v.date() }));
   if (b.checked_at > today()) throw unprocessable('Дата перевірки не може бути в майбутньому');

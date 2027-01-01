@@ -1,4 +1,5 @@
 // Поточний користувач. Профіль зберігається на пристрої, щоб застосунок відкривався офлайн.
+import { navigate, setNavigationGuard } from './router.js';
 import { api, ApiError, get } from './api.js';
 import { idbClear, idbDelete, idbGet, idbKeys, idbPut } from './idb.js';
 import { createStore } from './store.js';
@@ -130,6 +131,9 @@ export async function logout(): Promise<void> {
   }
   await clearLocalData();
   setOutboxOwner(null);
+  // без ?next=: наступна людина на цьому пристрої не має відкрити сторінку попередньої
+  setNavigationGuard(null);
+  navigate('/login', { replace: true });
   session.set({ status: 'anon' });
 }
 

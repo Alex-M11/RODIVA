@@ -269,7 +269,7 @@ async function runReport(ctx: Ctx, def: ReportDef) {
   }
   if (format === 'xlsx') {
     await audit(getPool(), ctx, { action: 'report.export_xlsx', objectType: 'report', objectId: def.id, after: { rows: rows.length, season } });
-    const preamble = [`RODIVA — ${def.title}`, `Сформовано ${new Date().toLocaleString('uk-UA', { timeZone: 'Europe/Kyiv' })}${season ? ` · сезон ${Number(season) - 1}/${season}` : ''}`, 'Без персональних даних (ТЗ §5.15).'];
+    const preamble = [`RODIVA — ${def.title}`, `Сформовано ${new Date().toLocaleString('uk-UA', { timeZone: 'Europe/Kyiv' })}${season ? ` · сезон ${Number(season) - 1}/${season}` : ''}`, 'Без персональних даних.'];
     const xlsx = buildXlsx([{ name: def.title, preamble, columns: def.columns.map((c) => ({ title: c.title, type: c.type })), rows: rows.map((r) => def.columns.map((c) => r[c.key] ?? null)) }], { title: `RODIVA — ${def.title}` });
     return rawReply(200, xlsx, { 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Content-Disposition': `attachment; filename="${fileBase}.xlsx"` });
   }

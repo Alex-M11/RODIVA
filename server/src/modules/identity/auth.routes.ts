@@ -134,6 +134,9 @@ async function register(ctx: Ctx) {
     await audit(getPool(), ctx, { action: 'access.bot_blocked', objectType: 'access_request', after: { email: body.email } }, null);
     return created({ ok: true, message: REQUEST_SENT });
   }
+  if (!limiters.registerEmail.hit(body.email.trim().toLowerCase())) {
+    throw tooMany('Забагато запитів з цим email. Спробуйте пізніше.');
+  }
   if ((await one<{ n: number }>("SELECT count(*)::int AS n FROM access_requests WHERE status = 'pending'"))!.n >= MAX_PENDING_REQUESTS) {
     throw tooMany('Зараз забагато запитів очікує розгляду. Спробуйте пізніше або зверніться до адміністратора коледжу.');
   }
@@ -186,6 +189,7 @@ async function login(ctx: Ctx) {
   const ipKey = `ip:${ctx.ip}`;
   const accKey = `acc:${email}`;
   if (!limiters.loginIp.hit(ipKey)) throw tooMany(undefined, limiters.loginIp.retryAfterSec(ipKey));
+  if (limiters.loginFailIp.full(ipKey)) throw tooMany('Забагато невдалих спроб входу з цієї мережі. Зачекайте хвилину.', limiters.loginFailIp.retryAfterSec(ipKey));
   if (!limiters.loginAccount.hit(accKey)) {
     await audit(getPool(), ctx, { action: 'auth.login_rate_limited', objectType: 'user', objectId: null, after: { email } }, null);
     throw tooMany('Забагато невдалих спроб входу. Зачекайте хвилину.', limiters.loginAccount.retryAfterSec(accKey));
@@ -197,6 +201,7 @@ async function login(ctx: Ctx) {
   const policy = await passwordPolicy();
   // невдала спроба: лічильник для тимчасового блокування (і невідомих email — щоб не видавати, які акаунти є)
   const failed = async (userId: string | null) => {
+    limiters.loginFailIp.hit(ipKey);
     if (registerFailure(email, policy.lockAttempts, policy.lockMinutes)) {
       await audit(getPool(), ctx, { action: 'auth.account_locked', objectType: 'user', objectId: userId, after: { email, attempts: policy.lockAttempts, minutes: policy.lockMinutes } }, null);
     }
@@ -422,7 +427,7 @@ export async function createResetToken(db: Parameters<typeof query>[2], userId: 
 
 async function resetRequest(ctx: Ctx) {
   const b = await ctx.body(v.object({ email: v.email() }));
-  if (!limiters.register.hit(`reset:${ctx.ip}`)) throw tooMany();
+  if (!limiters.resetIp.hit(`ip:${ctx.ip}`)) throw tooMany();
   const email = b.email.trim().toLowerCase();
   // лист надсилається після відповіді: час відповіді однаковий для наявних і відсутніх акаунтів
   // (інакше за затримкою можна було б дізнатися, хто зареєстрований); одній адресі — не більше 3 листів на годину
@@ -442,7 +447,7 @@ async function resetRequest(ctx: Ctx) {
 
 async function resetConfirm(ctx: Ctx) {
   const b = await ctx.body(resetConfirmSchema);
-  if (!limiters.loginIp.hit(`reset-confirm:${ctx.ip}`)) throw tooMany();
+  if (!limiters.sensitiveIp.hit(`reset-confirm:${ctx.ip}`)) throw tooMany();
   const th = hashToken(b.token);
   const problem = await newPasswordProblem(b.password);
   const hash = problem ? null : await hashPassword(b.password);

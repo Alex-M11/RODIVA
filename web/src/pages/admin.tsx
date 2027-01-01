@@ -8,7 +8,7 @@ import { currentProfile } from '../lib/session.js';
 import { fmtDateTime, fmtRelative } from '../lib/format.js';
 import { Alert, askConfirm, Badge, Button, Card, Checkbox, Empty, ErrorBox, KV, PageHead, Select, Sheet, Spinner, TabPanel, Tabs, TextArea, TextInput, toast } from '../components/ui.js';
 import { ACCESS_ROLES, ROLE_TEXT, ROLES, type Role } from '../../../shared/src/domain.js';
-import { passwordProblem, symbolsWord } from '../../../shared/src/validation.js';
+import { passwordProblem, symbolsFrom } from '../../../shared/src/validation.js';
 import { usePasswordMin } from './setup.js';
 import { Icon, type IconName } from '../components/icons.js';
 import { CollegeSettings } from './college-settings.js';
@@ -242,7 +242,7 @@ function PasswordField({ label, value, onInput, error }: { label: string; value:
   return (
     <>
       <TextInput label={label} type={show ? 'text' : 'password'} autocomplete="new-password" value={value} onInput={onInput} required error={error}
-        hint={`Будь-який, від ${pwMin} ${symbolsWord(pwMin)}. Повідомте його людині — після входу вона зможе змінити пароль на свій.`} />
+        hint={`Будь-який, від ${pwMin} ${symbolsFrom(pwMin)}. Повідомте його людині — після входу вона зможе змінити пароль на свій.`} />
       <Checkbox checked={show} onChange={setShow} label="Показувати пароль" />
     </>
   );
@@ -394,7 +394,7 @@ function Privacy() {
   if (loading) return <Spinner />;
   return (
     <div>
-      <p class="muted">Юридичні механізми (строки, підстави) — за політикою коледжу; тут фіксується звернення і рішення (ТЗ §14.3).</p>
+      <p class="muted">Юридичні механізми (строки, підстави) — за політикою коледжу; тут фіксується звернення і рішення.</p>
       {!data?.items.length ? <Empty icon="lock">Запитів немає.</Empty> : (
         <ul class="list">
           {data.items.map((r) => (

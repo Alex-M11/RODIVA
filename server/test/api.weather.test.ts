@@ -66,6 +66,8 @@ test('заморозок у прогнозі → критичне сповіще
   const tomorrow = addDays(dateInTz(new Date()), 1);
   meteo.state.frostOn = tomorrow;
   meteo.state.frostTemp = -3;
+  // узимку тестовий «клімат» сам дає морози: прогріваємо решту днів, щоб лишився тільки заданий
+  meteo.state.warm = 30;
   await query('DELETE FROM weather_cache');
   const night = new Date();
   const r = await frostJob(getPool(), night);
@@ -80,6 +82,7 @@ test('заморозок у прогнозі → критичне сповіще
   const alerts = await query('SELECT count(*)::int AS c FROM weather_alerts WHERE valid_for = $1', [tomorrow]);
   assert.ok(alerts[0].c >= 1);
   meteo.state.frostOn = null;
+  meteo.state.warm = 2;
 });
 
 test('застарілий прогноз не породжує попереджень', async () => {

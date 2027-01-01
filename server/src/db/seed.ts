@@ -39,7 +39,7 @@ async function seedReference(db: pg.PoolClient): Promise<void> {
   await query(
     `INSERT INTO sources (id, title, publisher, url, document_date, checked_at, owner, region, applicability, version)
      VALUES ($1, 'Навчальні (вигадані) сорти й гібриди RODIVA', 'RODIVA', NULL, '2026-09-01', '2026-10-10', NULL, NULL,
-             'Лише для демо-даних: сортів не існує, значення умовні (приклад ТЗ §31). Не для рішень.', 1)
+             'Лише для демо-даних: сортів не існує, значення умовні. Не для рішень.', 1)
      ON CONFLICT (id) DO NOTHING`,
     [CROPS_SOURCE_ID],
     db

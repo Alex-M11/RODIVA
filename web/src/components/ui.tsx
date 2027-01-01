@@ -198,7 +198,7 @@ export function Badge({ tone = 'default', children, title }: { tone?: 'ok' | 'wa
  */
 export function revealFirstError(root: HTMLElement | null): void {
   setTimeout(() => {
-    const el = root?.querySelector<HTMLElement>('[aria-invalid="true"], .error-text, .alert.danger');
+    const el = root?.querySelector<HTMLElement>('[aria-invalid="true"], .error-text') ?? root?.querySelector<HTMLElement>('.alert.danger');
     if (!el) return;
     el.scrollIntoView({ block: 'center' });
     const input = el.matches('input, select, textarea') ? el : el.closest('.field')?.querySelector<HTMLElement>('input, select, textarea');
@@ -281,6 +281,15 @@ export interface TabDef {
 /** Вкладки за патерном WAI-ARIA (стрілки ←/→, Home/End). */
 export function Tabs({ tabs, active, onChange, label }: { tabs: TabDef[]; active: string; onChange: (id: string) => void; label: string }) {
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
+  // на вузькому екрані прокрутити лише рядок вкладок (не сторінку), щоб активну було видно
+  useEffect(() => {
+    const tab = refs.current[active];
+    const row = tab?.parentElement;
+    if (!tab || !row) return;
+    const t = tab.getBoundingClientRect();
+    const r = row.getBoundingClientRect();
+    row.scrollLeft += t.left - r.left - (r.width - t.width) / 2;
+  }, [active, tabs.length]);
   const onKey = (e: KeyboardEvent, idx: number) => {
     let next = -1;
     if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;

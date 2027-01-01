@@ -13,6 +13,15 @@ import { dashboardWidgets } from './dashboard-widgets.js';
 import { GettingStarted } from './getting-started.js';
 import { TodayCard } from './today.js';
 
+/** «1 спостереження чекає», «3 спостереження чекають», «5 спостережень чекають» */
+function waitingText(n: number): string {
+  const d = n % 10;
+  const h = n % 100;
+  if (d === 1 && h !== 11) return 'спостереження чекає';
+  if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return 'спостереження чекають';
+  return 'спостережень чекають';
+}
+
 export function DashboardPage() {
   const profile = currentProfile()!;
   const fields = useApi<{ items: any[] }>('/api/v1/fields');
@@ -110,7 +119,7 @@ export function DashboardPage() {
       {isStaffRole() && (
         <Card title="Записи на перевірку" id="review" actions={<a href="/review" class="small">Черга перевірки</a>}>
           {queue.loading ? <Spinner /> : queue.data?.items.length ? (
-            <p><strong>{queue.data.items.length}</strong> спостережень чекають на підтвердження агрономом або викладачем.</p>
+            <p><strong>{queue.data.items.length}</strong> {waitingText(queue.data.items.length)} на підтвердження агрономом або викладачем.</p>
           ) : <p class="muted">Черга порожня.</p>}
         </Card>
       )}

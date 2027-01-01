@@ -107,7 +107,7 @@ async function status() {
 }
 
 async function complete(ctx: Ctx) {
-  if (!limiters.loginIp.hit(`setup:${ctx.ip}`)) throw tooMany();
+  if (!limiters.sensitiveIp.hit(`setup:${ctx.ip}`)) throw tooMany();
   const b = await ctx.body(setupSchema);
   if (!tokenOk(b.token)) throw new HttpError(403, 'Неправильний код налаштування. Його показано у вікні, де запущено RODIVA.', 'setup_token');
   if (b.admin) {
@@ -153,7 +153,7 @@ async function complete(ctx: Ctx) {
 
 /** Демо-дані для ознайомлення — лише в порожній базі й з тим самим кодом налаштування. */
 async function demo(ctx: Ctx) {
-  if (!limiters.loginIp.hit(`setup:${ctx.ip}`)) throw tooMany();
+  if (!limiters.sensitiveIp.hit(`setup:${ctx.ip}`)) throw tooMany();
   const b = await ctx.body(v.object({ token: v.optional(v.string({ max: 64 })) }));
   if (!tokenOk(b.token)) throw new HttpError(403, 'Неправильний код налаштування. Його показано у вікні, де запущено RODIVA.', 'setup_token');
   const { seed, uniqueAdminPassword } = await import('../../db/seed.js');
